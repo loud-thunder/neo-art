@@ -1,9 +1,14 @@
 [package]
 name = "neo-art"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 description = "7-Layer Procedural Abstract Background & Wallpaper Studio with Adjustable Aspect Ratios and Batch Export"
 license = "MIT"
+readme = "README.md"
+repository = "https://github.com/loud-thunder/neo-art"
+keywords = ["generative", "procedural", "wallpaper", "graphics", "egui"]
+categories = ["graphics", "rendering", "multimedia::images", "gui"]
+exclude = [".DS_Store", "output/*"]
 
 [dependencies]
 eframe = "0.31"

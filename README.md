@@ -262,7 +262,7 @@ Download the pre-compiled Apple Silicon binary directly into `~/.local/bin` and 
 
 ```bash
 mkdir -p ~/.local/bin && \
-curl -fsSL https://github.com/loud-thunder/neo-art/releases/download/v1.0.1/neo-art -o ~/.local/bin/neo-art && \
+curl -fsSL https://github.com/loud-thunder/neo-art/releases/download/v1.0.2/neo-art -o ~/.local/bin/neo-art && \
 chmod +x ~/.local/bin/neo-art
 ```
 

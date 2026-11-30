@@ -1,3 +1,9 @@
+#![allow(
+    clippy::inconsistent_digit_grouping,
+    clippy::field_reassign_with_default,
+    clippy::manual_div_ceil
+)]
+
 mod app;
 mod cellular;
 mod export;
