@@ -6,7 +6,7 @@
 [![GUI](https://img.shields.io/badge/GUI-egui%200.31-blue.svg)](https://github.com/emilk/egui)
 [![Rasterizer](https://img.shields.io/badge/rasterizer-tiny--skia%200.11-green.svg)](https://github.com/RazrFalcon/tiny-skia)
 [![Concurrency](https://img.shields.io/badge/concurrency-rayon%201.10-purple.svg)](https://github.com/rayon-rs/rayon)
-[![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Architecture](https://img.shields.io/badge/pipeline-7--Layer%20Procedural-brightgreen.svg)](#the-7-layer-procedural-pipeline)
 
 A high-performance Rust procedural graphics engine and desktop studio for synthesizing production-grade abstract wallpapers, digital backdrops, and generative compositions. Neo-Art unites computational geometry (Centroidal Voronoi Tessellation, Delaunay Triangulation, Gabriel Graphs), perceptual color science ($OKLCH$), and a rule-based Co-occurrence Compatibility Matrix to generate visually balanced, high-resolution artwork without neural artifacts.
@@ -160,7 +160,7 @@ The spatial organization of each composition is driven by computational geometry
    Generates convex polygonal partitions $V_i = \{ x \in \mathbb{R}^2 \mid \|x - p_i\| \le \|x - p_j\| \; \forall j \ne i \}$ alongside the dual Delaunay planar graph.
 3. **Centroidal Voronoi Tessellation via Damped Lloyd's Relaxation**:
    Raw Voronoi diagrams often produce awkward, razor-thin sliver cells. Lloyd's algorithm iteratively migrates each seed $p_i$ toward its cell polygon centroid $C_i$:
-   $$C_i = \frac{1}{6 A_i} \sum_{k=0}^{m-1} (\vec{v}_k + \vec{v}_{k+1}) (x_k y_{k+1} - x_{k+1} y_k), \quad A_i = \frac{1}{2} \sum_{k=0}^{m-1} (x_k y_{k+1} - x_{k+1} y_k)$$
+   $`C_i = \frac{1}{6 A_i} \sum_{k=0}^{m-1} (\vec{v}_k + \vec{v}_{k+1}) (x_k y_{k+1} - x_{k+1} y_k), \quad A_i = \frac{1}{2} \sum_{k=0}^{m-1} (x_k y_{k+1} - x_{k+1} y_k)`$
    Neo-Art applies damped relaxation steps ($\alpha = 0.75$) with boundary clamps, producing harmonious, crystalline cellular geometry.
 4. **Worley $F_2 - F_1$ Distance Ridge Fields**:
    Calculates Euclidean distances to the closest ($F_1$) and second closest ($F_2$) seed sites, generating sharp crystalline boundary ridges where $F_2 - F_1 \to 0$.
@@ -328,8 +328,4 @@ cargo run --release -- --export-batch --count 10 --width 5120 --height 2880 --pr
 
 ## License
 
-This project is licensed under either of:
-- [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0)
-- [MIT License](http://opensource.org/licenses/MIT)
-
-at your option.
+This project is licensed under the [MIT License](LICENSE).
