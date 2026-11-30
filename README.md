@@ -254,6 +254,47 @@ Circles stay true circles, line stroke weights remain physically calibrated, and
 
 ---
 
+## Installation on macOS
+
+### Quick Install (One-Liner)
+
+Download the pre-compiled Apple Silicon binary directly into `~/.local/bin` and make it executable:
+
+```bash
+mkdir -p ~/.local/bin && \
+curl -fsSL https://github.com/loud-thunder/neo-art/releases/download/v1.0.1/neo-art -o ~/.local/bin/neo-art && \
+chmod +x ~/.local/bin/neo-art
+```
+
+### PATH Setup
+
+Ensure `~/.local/bin` is included in your system `$PATH`. If it is not already configured, add the following line to your shell profile (`~/.zshrc` or `~/.bashrc`):
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+### macOS Gatekeeper Note
+
+Because pre-built releases are not notarized through an Apple Developer certificate, macOS Gatekeeper may quarantine or block execution on first run. Clear the quarantine flag with:
+
+```bash
+xattr -d com.apple.quarantine ~/.local/bin/neo-art
+```
+
+### Building from Source
+
+Alternatively, clone the repository and build from source with Cargo:
+
+```bash
+git clone https://github.com/loud-thunder/neo-art.git
+cd neo-art
+cargo build --release
+cp target/release/neo-art ~/.local/bin/
+```
+
+---
+
 ## Interactive Studio GUI
 
 Launch the native hardware-accelerated studio powered by `egui` and `eframe`:
